@@ -1,0 +1,52 @@
+{
+  "name": "dsh-sidebar-pin-memory",
+  "version": "1.0.0",
+  "description": "Persist DSH's native sidebar unpin choices so panel entries stay in the More menu after a reload.",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "0.2.2-rc.5"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node test/client.test.cjs",
+    "test": "node test/client.test.cjs"
+  },
+  "license": "MIT",
+  "icon": "./icon.svg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zuelwyw/dsh-sidebar-pin-memory.git"
+  },
+  "homepage": "https://github.com/zuelwyw/dsh-sidebar-pin-memory#readme",
+  "bugs": {
+    "url": "https://github.com/zuelwyw/dsh-sidebar-pin-memory/issues"
+  },
+  "keywords": ["dsh", "dsh-plugin", "sidebar", "pin", "persistence"]
+}

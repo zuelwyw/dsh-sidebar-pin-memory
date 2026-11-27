@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sidebar pin memory",
+    "description": "Remembers DSH's native sidebar unpin choices so panel entries moved into More stay there after a reload, without changing any existing plugin."
+  }
+}
